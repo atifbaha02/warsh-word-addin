@@ -1,0 +1,12 @@
+{
+  "name": "warsh-word-addin",
+  "version": "1.0.0",
+  "description": "Word add-in: search and insert Quran verses in the Warsh riwaya (Moroccan Mushaf Muhammadi).",
+  "private": true,
+  "scripts": {
+    "certs": "npx --yes office-addin-dev-certs install",
+    "start": "npx --yes http-server . -p 3000 -S -C %USERPROFILE%/.office-addin-dev-certs/localhost.crt -K %USERPROFILE%/.office-addin-dev-certs/localhost.key -c-1",
+    "start:mac": "npx --yes http-server . -p 3000 -S -C ~/.office-addin-dev-certs/localhost.crt -K ~/.office-addin-dev-certs/localhost.key -c-1",
+    "sideload": "npx --yes office-addin-debugging start manifest-localhost.xml desktop --app word --no-debug --dev-server-port 3000"
+  }
+}

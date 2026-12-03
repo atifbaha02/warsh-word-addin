@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ورش - المصحف المحمدي</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="assets/icon-64.png" alt="" />
+      <div>
+        <h1>مصحف ورش</h1>
+        <small>المصحف المحمدي – رواية ورش عن نافع</small>
+      </div>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="insert">إدراج</button>
+      <button class="tab" data-tab="search">بحث</button>
+      <button class="tab" data-tab="settings">الإعدادات</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ INSERT ============ -->
+    <section id="tab-insert" class="panel active">
+      <label>السورة
+        <select id="surah"></select>
+      </label>
+      <div class="row">
+        <label>من الآية <input id="from" type="number" min="1" value="1" /></label>
+        <label>إلى الآية <input id="to" type="number" min="1" value="1" /></label>
+      </div>
+      <div class="row quick">
+        <button id="whole" class="ghost">السورة كاملة</button>
+        <button id="one" class="ghost">آية واحدة</button>
+      </div>
+      <div class="preview" id="preview"></div>
+      <button id="insertBtn" class="primary">إدراج في المستند</button>
+    </section>
+
+    <!-- ============ SEARCH ============ -->
+    <section id="tab-search" class="panel">
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="اكتب كلمات من الآية، أو 2:255" />
+        <button id="go" class="primary small">بحث</button>
+      </div>
+      <button id="fromSel" class="ghost wide">ابحث عن النص المحدد في المستند</button>
+      <p class="hint">يمكن الكتابة بدون تشكيل وبالرسم الإملائي المعتاد (مثل: يؤمنون، الصلاة، أولئك). ويمكن البحث بالمرجع: <b>2:255</b> أو <b>البقرة 255</b> أو <b>2:1-5</b>.</p>
+      <div id="count" class="count"></div>
+      <div id="results"></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="tab-settings" class="panel">
+      <fieldset>
+        <legend>الخط</legend>
+        <label>خط المصحف <input id="s-font" type="text" /></label>
+        <div class="row">
+          <label>الحجم <input id="s-size" type="number" min="8" max="96" step="1" /></label>
+          <label>لون النص <input id="s-textColor" type="color" /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>المحتوى</legend>
+        <label class="chk"><input id="s-showNums" type="checkbox" /> أرقام الآيات</label>
+        <label>لون أرقام الآيات <input id="s-numColor" type="color" /></label>
+        <label class="chk"><input id="s-basmala" type="checkbox" /> البسملة عند الإدراج من أول السورة</label>
+        <label>لون البسملة <input id="s-basmalaColor" type="color" /></label>
+        <label class="chk"><input id="s-title" type="checkbox" /> اسم السورة قبل النص</label>
+        <label class="chk"><input id="s-showMarkers" type="checkbox" /> علامات الأحزاب والأرباع</label>
+      </fieldset>
+      <fieldset>
+        <legend>الأقواس والعزو</legend>
+        <label>الأقواس
+          <select id="s-brackets">
+            <option value="none">بدون</option>
+            <option value="ornate">﴿ ﴾</option>
+            <option value="guillemets">« »</option>
+            <option value="braces">{ }</option>
+          </select>
+        </label>
+        <label>العزو بعد النص
+          <select id="s-ref">
+            <option value="none">بدون</option>
+            <option value="square">[البقرة: 255]</option>
+            <option value="paren">(البقرة: 255)</option>
+            <option value="square-full">[سورة البقرة، الآية 255]</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>خط الأقواس والعزو <input id="s-refFont" type="text" /></label>
+          <label>حجمه <input id="s-refSize" type="number" min="8" max="72" /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>طريقة الإدراج</legend>
+        <label class="chk"><input type="radio" name="s-mode" value="paragraph" /> فقرة مستقلة (ضبط الفقرة من اليمين إلى اليسار)</label>
+        <label class="chk"><input type="radio" name="s-mode" value="inline" /> داخل السطر الحالي (للاستشهاد ضمن الكلام)</label>
+        <label>المحاذاة
+          <select id="s-align">
+            <option value="both">ضبط</option>
+            <option value="center">توسيط</option>
+          </select>
+        </label>
+      </fieldset>
+      <button id="reset" class="ghost wide">استعادة الإعدادات الافتراضية</button>
+    </section>
+  </main>
+
+  <footer id="status">جارٍ تحميل المصحف…</footer>
+  <script src="taskpane.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>68ce61cb-1f80-482f-ad69-a47acba6baa4</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Warsh Word</ProviderName>
+  <DefaultLocale>ar-SA</DefaultLocale>
+  <DisplayName DefaultValue="مصحف ورش - المصحف المحمدي" />
+  <Description DefaultValue="البحث في القرآن الكريم برواية ورش عن نافع (المصحف المحمدي) وإدراج الآيات في مستندات Word." />
+  <IconUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/README.html" />
+  <AppDomains>
+    <AppDomain>https://YOUR-USERNAME.github.io/warsh-word-addin</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document" />
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.1" />
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/taskpane.html" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="WarshGroup">
+                <Label resid="Group.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16" />
+                  <bt:Image size="32" resid="Icon.32" />
+                  <bt:Image size="80" resid="Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="WarshOpenButton">
+                  <Label resid="Button.Label" />
+                  <Supertip>
+                    <Title resid="Button.Label" />
+                    <Description resid="Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16" />
+                    <bt:Image size="32" resid="Icon.32" />
+                    <bt:Image size="80" resid="Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>WarshTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/README.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="مصحف ورش جاهز" />
+        <bt:String id="Group.Label" DefaultValue="القرآن - ورش" />
+        <bt:String id="Button.Label" DefaultValue="مصحف ورش" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="اضغط زر (مصحف ورش) في تبويب الصفحة الرئيسية لفتح لوحة البحث والإدراج." />
+        <bt:String id="Button.Tooltip" DefaultValue="فتح لوحة البحث في المصحف المحمدي برواية ورش وإدراج الآيات." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
