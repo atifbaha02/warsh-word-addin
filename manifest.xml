@@ -10,11 +10,11 @@
   <DefaultLocale>ar-SA</DefaultLocale>
   <DisplayName DefaultValue="مصحف ورش - المصحف المحمدي" />
   <Description DefaultValue="البحث في القرآن الكريم برواية ورش عن نافع (المصحف المحمدي) وإدراج الآيات في مستندات Word." />
-  <IconUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-32.png" />
-  <HighResolutionIconUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-64.png" />
-  <SupportUrl DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/README.html" />
+  <IconUrl DefaultValue="https://atifbaha02.github.io/warsh-word-addin/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://atifbaha02.github.io/warsh-word-addin/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://atifbaha02.github.io/warsh-word-addin/README.html" />
   <AppDomains>
-    <AppDomain>https://YOUR-USERNAME.github.io/warsh-word-addin</AppDomain>
+    <AppDomain>https://atifbaha02.github.io/warsh-word-addin</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Document" />
@@ -25,7 +25,7 @@
     </Sets>
   </Requirements>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/taskpane.html" />
+    <SourceLocation DefaultValue="https://atifbaha02.github.io/warsh-word-addin/taskpane.html" />
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -71,13 +71,13 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-16.png" />
-        <bt:Image id="Icon.32" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-32.png" />
-        <bt:Image id="Icon.80" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/assets/icon-80.png" />
+        <bt:Image id="Icon.16" DefaultValue="https://atifbaha02.github.io/warsh-word-addin/assets/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://atifbaha02.github.io/warsh-word-addin/assets/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://atifbaha02.github.io/warsh-word-addin/assets/icon-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/README.html" />
-        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-USERNAME.github.io/warsh-word-addin/taskpane.html" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://atifbaha02.github.io/warsh-word-addin/README.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://atifbaha02.github.io/warsh-word-addin/taskpane.html" />
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="GetStarted.Title" DefaultValue="مصحف ورش جاهز" />
