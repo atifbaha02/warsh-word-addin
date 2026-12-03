@@ -1,49 +1,56 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مصحف ورش - دليل</title><style>body{font-family:Segoe UI,Tahoma,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;line-height:1.8}code,pre{background:#f3f1ea;padding:2px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}pre{padding:10px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}</style></head><body><h1>مصحف ورش لـ Word — Warsh (Mushaf Muhammadi) Word Add-in</h1>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصحف ورش لـ Word</title><style>body{font-family:Segoe UI,Tahoma,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;line-height:1.8;color:#222}a{color:#198754;font-weight:600}h1,h2{color:#0f5132}code,pre{background:#f3f1ea;padding:2px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}pre{padding:10px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}blockquote{border-right:4px solid #b8860b;margin:0;padding:4px 12px;background:#faf6ea}</style></head><body><h1>مصحف ورش لـ Word — Warsh (Mushaf Muhammadi) Word Add-in</h1>
 <p>إضافة لبرنامج Microsoft Word للبحث في القرآن الكريم <strong>برواية ورش عن نافع</strong> (نص المصحف المحمدي المغربي بخط <strong>AALMAGHRIBI</strong>) وإدراج الآيات في المستند بنفس تنسيق المصحف.</p>
+<h2>⬇️ التحميل والتثبيت (للمستخدمين)</h2>
+<p><strong>قبل كل شيء:</strong> ثبّت خط <strong>AALMAGHRIBI</strong> على جهازك (إن لم يكن مرفقاً في مجلد <code>font</code> داخل ملف التثبيت).</p>
+<h3>Windows</h3>
+<ol>
+<li>حمّل <strong><a href="https://atifbaha02.github.io/warsh-word-addin/Warsh-Windows.zip">Warsh-Windows.zip</a></strong> وفُكّ الضغط عنه.</li>
+<li>انقر نقراً مزدوجاً على <strong><code>install-windows.bat</code></strong>.</li>
+<li>إن ظهرت رسالة «Windows protected your PC» اضغط <strong>More info</strong> ثم <strong>Run anyway</strong>.</li>
+<li>أغلق Word تماماً ثم افتحه من جديد. سيظهر زر <strong>مصحف ورش</strong> في تبويب <strong>الصفحة الرئيسية (Home)</strong>.</li>
+</ol>
+<h3>Mac</h3>
+<ol>
+<li>حمّل <strong><a href="https://atifbaha02.github.io/warsh-word-addin/Warsh-Mac.zip">Warsh-Mac.zip</a></strong> وافتحه (يُفك تلقائياً).</li>
+<li>انقر نقراً مزدوجاً على <strong><code>install-mac.command</code></strong>.</li>
+<li>إن ظهرت رسالة أن الملف من مطوّر غير معروف: افتح <strong>إعدادات النظام ← الخصوصية والأمان</strong>، وانزل إلى الأسفل واضغط <strong>فتح على أي حال (Open Anyway)</strong>، ثم انقر على الملف مرة أخرى.</li>
+<li>أغلق Word تماماً (Cmd+Q) ثم افتحه من جديد. سيظهر زر <strong>مصحف ورش</strong> في تبويب <strong>الصفحة الرئيسية (Home)</strong>.</li>
+</ol>
+<h3>Word على الويب</h3>
+<p>إدراج ← الوظائف الإضافية ← <strong>تحميل الوظيفة الإضافية الخاصة بي (Upload My Add-in)</strong> ← اختر <strong><a href="https://atifbaha02.github.io/warsh-word-addin/manifest.xml">manifest.xml</a></strong> بعد تحميله.</p>
+<h3>إزالة الإضافة</h3>
+<p>انقر نقراً مزدوجاً على <code>uninstall-windows.bat</code> أو <code>uninstall-mac.command</code> الموجود في نفس ملف التثبيت، ثم أعد تشغيل Word.</p>
 <h2>المزايا</h2>
 <ul>
 <li><strong>الإدراج</strong>: اختر السورة ومن الآية وإلى الآية، وشاهد المعاينة ثم أدرج النص.</li>
 <li><strong>البحث</strong>: اكتب كلمات بالإملاء المعتاد وبلا تشكيل (يؤمنون، الصلاة، أولئك، يا بني…) وستجدها في رسم ورش، حتى لو امتد النص عبر أكثر من آية.</li>
 <li><strong>البحث بالمرجع</strong>: <code>2:255</code> أو <code>البقرة 255</code> أو <code>2:1-5</code>.</li>
-<li><strong>البحث عن النص المحدد</strong>: حدّد آية مكتوبة في مستندك (ولو كانت برواية حفص أو بخط عادي) ثم اضغط «ابحث عن النص المحدد»، وبعدها «استبدال التحديد» لتحويلها إلى نص ورش.</li>
+<li><strong>البحث عن النص المحدد</strong>: حدّد آية في مستندك (ولو كانت برواية حفص أو بخط عادي) ثم اضغط «ابحث عن النص المحدد»، وبعدها «استبدال التحديد» لتحويلها إلى نص ورش.</li>
 <li><strong>الإعدادات</strong> (تُحفظ تلقائياً): الخط والحجم والألوان، أرقام الآيات، البسملة، اسم السورة، علامات الأحزاب، الأقواس ﴿ ﴾، العزو [البقرة: 255]، والإدراج كفقرة مستقلة أو داخل السطر.</li>
 </ul>
 <blockquote>
-<p>ترقيم الآيات هو <strong>العدّ المدني الأول (عدّ ورش) – 6214 آية</strong>، فهو يختلف عن ترقيم حفص في بعض المواضع (مثلاً: آية الكرسي هي البقرة 253–254).</p>
+<p>ترقيم الآيات هو <strong>العدّ المدني الأول (عدّ ورش) – 6214 آية</strong>، فهو يختلف عن ترقيم حفص في بعض المواضع (مثلاً: «ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَيُّ ٱلْقَيُّومُ» آية مستقلة هي البقرة 253).</p>
 </blockquote>
 <h2>المتطلبات</h2>
-<ol>
-<li><strong>خط AALMAGHRIBI</strong> مثبت على الجهاز (وعلى كل جهاز سيفتح المستند، أو فعّل: ملف ← خيارات ← حفظ ← تضمين الخطوط في الملف).</li>
+<ul>
+<li>خط <strong>AALMAGHRIBI</strong> على كل جهاز يُكتب فيه أو يُفتح فيه المستند (أو فعّل في Word: ملف ← خيارات ← حفظ ← <strong>تضمين الخطوط في الملف</strong>).</li>
 <li>Word 2016 أو أحدث على Windows أو Mac، أو Word على الويب.</li>
-</ol>
-<h2>التثبيت</h2>
-<p>إضافات Word الحديثة صفحات ويب، فتحتاج الملفات إلى رابط <strong>HTTPS</strong>. الطريقة الأسهل والمجانية: <strong>GitHub Pages</strong>.</p>
-<h3>الطريقة 1: GitHub Pages (موصى بها – تعمل على كل الأجهزة)</h3>
-<ol>
-<li>أنشئ حساباً على github.com ثم مستودعاً جديداً عاماً باسم <code>warsh-word-addin</code>.</li>
-<li>ارفع كل محتويات هذا المجلد إلى المستودع (Add file ← Upload files).</li>
-<li>من Settings ← Pages اختر الفرع <code>main</code> والمجلد <code>/ (root)</code> ثم Save. بعد دقيقة يصبح الموقع:
-   <code>https://اسم-المستخدم.github.io/warsh-word-addin/taskpane.html</code></li>
-<li>افتح <code>manifest.xml</code> في المفكرة واستبدل كل <code>YOUR-USERNAME</code> باسم المستخدم الخاص بك، ثم احفظه.</li>
-<li>حمّل الإضافة في Word (انظر «التحميل في Word» بالأسفل) باستخدام <code>manifest.xml</code>.</li>
-</ol>
-<h3>الطريقة 2: تشغيل محلي على جهازك (للتجربة)</h3>
-<p>يتطلب تثبيت <a href="https://nodejs.org">Node.js</a>. في مجلد الإضافة:</p>
-<pre><code>npm run certs      (مرة واحدة: يثبت شهادة HTTPS محلية)
-npm run start      (على Mac: npm run start:mac) واترك النافذة مفتوحة
-npm run sideload   (في نافذة ثانية: يفتح Word مع الإضافة)
-</code></pre>
-<p>يستخدم هذا الملف <code>manifest-localhost.xml</code>.</p>
-<h2>التحميل في Word</h2>
-<p><strong>Windows (مجلد مشترك):</strong>
-1. ضع <code>manifest.xml</code> في مجلد، ثم من خصائص المجلد ← مشاركة، شاركه وانسخ مساره الشبكي (مثل <code>\\PC-NAME\addins</code>).
-2. في Word: ملف ← خيارات ← مركز التوثيق ← إعدادات مركز التوثيق ← كتالوجات الوظائف الإضافية الموثوقة.
-3. ألصق المسار في «عنوان URL للكتالوج»، اضغط «إضافة كتالوج»، وفعّل «إظهار في القائمة»، ثم موافق وأعد تشغيل Word.
-4. إدراج ← الوظائف الإضافية الخاصة بي ← المجلد المشترك ← «مصحف ورش» ← إضافة.</p>
-<p><strong>Mac:</strong> انسخ <code>manifest.xml</code> إلى
-<code>~/Library/Containers/com.microsoft.Word/Data/Documents/wef/</code> (أنشئ المجلد إن لم يوجد) ثم أعد تشغيل Word ← إدراج ← الوظائف الإضافية ← الخاصة بي.</p>
-<p><strong>Word على الويب:</strong> إدراج ← الوظائف الإضافية ← «تحميل الوظيفة الإضافية الخاصة بي» ← اختر <code>manifest.xml</code>.</p>
-<p>بعد ذلك يظهر زر <strong>«مصحف ورش»</strong> في تبويب <strong>الصفحة الرئيسية</strong>.</p>
+<li><strong>اتصال بالإنترنت عند فتح لوحة الإضافة.</strong> المستندات التي أُدرجت فيها الآيات تعمل بلا إنترنت لأن النص محفوظ داخلها.</li>
+</ul>
+<hr />
+<h2>🛠️ لصاحب المستودع</h2>
+<h3>تحديث نص المصحف</h3>
+<p>الإضافة لا تقرأ ملف Word مباشرة، بل تقرأ <strong><code>data/warsh.json</code></strong> المستخرج منه. بعد تعديل ملف الـ docx:
+1. استخرج <code>warsh.json</code> جديداً منه.
+2. في المستودع: افتح مجلد <strong><code>data</code></strong> ← <strong>Add file ← Upload files</strong> ← ارفع <code>warsh.json</code> الجديد ← <strong>Commit changes</strong>.
+3. بعد بضع دقائق أعد تشغيل Word. يصل التحديث تلقائياً لكل المستخدمين دون إعادة تثبيت.</p>
+<p>حافظ في ملف Word على: عناوين السور بين معقوفين <strong><code>[سُورَةُ ...]</code></strong>، وأرقام الآيات بالشكل <strong><code>(1)</code> <code>(2)</code></strong> بعد كل آية، وأرقام الصفحات في سطر مستقل، ونفس خط AALMAGHRIBI وطريقة الكتابة. تصحيح الحروف والتشكيل داخل الآيات آمن تماماً.</p>
+<h3>تحديث الإضافة نفسها</h3>
+<p>ارفع الملفات الجديدة إلى المستودع (Add file ← Upload files ← اسحب كل الملفات والمجلدات ← Commit changes). الملفات ذات الأسماء نفسها تُستبدل، ويصل التحديث لكل المستخدمين تلقائياً.</p>
+<h3>إرفاق الخط بملفات التثبيت (اختياري)</h3>
+<p>إن كانت رخصة خط AALMAGHRIBI تسمح بنشره: افتح <code>Warsh-Windows.zip</code> و<code>Warsh-Mac.zip</code>، ضع ملف الخط (<code>.ttf</code> أو <code>.otf</code>) داخل مجلد <strong><code>font</code></strong>، وأعد ضغطهما ورفعهما. سيثبّت المثبِّت الخط تلقائياً.</p>
+<h3>التشغيل المحلي (للتطوير)</h3>
+<p>يتطلب Node.js: <code>npm run certs</code> ثم <code>npm run start</code> (على Mac: <code>npm run start:mac</code>) ثم <code>npm run sideload</code>. يستخدم <code>manifest-localhost.xml</code>.</p>
 <h2>الملفات</h2>
 <table>
 <thead>
@@ -59,15 +66,23 @@ npm run sideload   (في نافذة ثانية: يفتح Word مع الإضاف�
 </tr>
 <tr>
 <td><code>data/warsh.json</code></td>
-<td>نص المصحف: 114 سورة، 6214 آية، مستخرج من مستندك</td>
+<td>نص المصحف: 114 سورة، 6214 آية</td>
 </tr>
 <tr>
 <td><code>manifest.xml</code></td>
-<td>ملف التعريف للاستضافة على GitHub Pages</td>
+<td>ملف تعريف الإضافة (يشير إلى https://atifbaha02.github.io/warsh-word-addin)</td>
 </tr>
 <tr>
-<td><code>manifest-localhost.xml</code></td>
-<td>ملف التعريف للتشغيل المحلي</td>
+<td><code>Warsh-Windows.zip</code> / <code>Warsh-Mac.zip</code></td>
+<td>حزم التثبيت بنقرة مزدوجة</td>
+</tr>
+<tr>
+<td><code>installers/</code></td>
+<td>نسخ المثبِّتات ومزيلاتها</td>
+</tr>
+<tr>
+<td><code>manifest-localhost.xml</code>, <code>package.json</code></td>
+<td>للتشغيل المحلي فقط</td>
 </tr>
 <tr>
 <td><code>assets/</code></td>
@@ -77,7 +92,8 @@ npm run sideload   (في نافذة ثانية: يفتح Word مع الإضاف�
 </table>
 <h2>ملاحظات تقنية</h2>
 <ul>
-<li>النص محفوظ بترميز خط AALMAGHRIBI كما في المستند الأصلي (رموز مثل ۱ ۰ ۴ لألف الوصل، و® © ¥ ¤ لعلامات الأحزاب). لذلك يجب استعمال هذا الخط لعرضه صحيحاً.</li>
+<li>النص محفوظ بترميز خط AALMAGHRIBI كما في المستند الأصلي (رموز مثل ۱ ۰ ۴ لألف الوصل، و® © ¥ ¤ لعلامات الأحزاب)، لذا يلزم هذا الخط لعرضه صحيحاً.</li>
 <li>البحث يحوّل النص المكتوب ونص المصحف إلى هيكل حروف مجرد (بلا تشكيل ولا ألفات ولا همزات) ليتطابقا رغم اختلاف الرسم.</li>
 <li>الإدراج يتم بصيغة OOXML ليضبط اتجاه الفقرة من اليمين لليسار وخط النصوص العربية (Complex Script) بدقة.</li>
+<li>مثبِّت Windows يسجّل الإضافة في <code>HKCU\Software\Microsoft\Office\16.0\WEF\Developer</code> (بلا صلاحيات مدير)، ومثبِّت Mac ينسخها إلى مجلد <code>wef</code> الخاص بـ Word.</li>
 </ul></body></html>
