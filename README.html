@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصحف ورش لـ Word</title><style>body{font-family:Segoe UI,Tahoma,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;line-height:1.8;color:#222}a{color:#198754;font-weight:600}h1,h2{color:#0f5132}code,pre{background:#f3f1ea;padding:2px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}pre{padding:10px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}blockquote{border-right:4px solid #b8860b;margin:0;padding:4px 12px;background:#faf6ea}</style></head><body><h1>مصحف ورش لـ Word — Warsh (Mushaf Muhammadi) Word Add-in</h1>
 <p>إضافة لبرنامج Microsoft Word للبحث في القرآن الكريم <strong>برواية ورش عن نافع</strong> (نص المصحف المحمدي المغربي بخط <strong>AALMAGHRIBI</strong>) وإدراج الآيات في المستند بنفس تنسيق المصحف.</p>
-<h2>⬇️ التحميل والتثبيت (للمستخدمين)</h2>
+<h2>التحميل والتثبيت (للمستخدمين)</h2>
 <p><strong>قبل كل شيء:</strong> ثبّت خط <strong>AALMAGHRIBI</strong> على جهازك (إن لم يكن مرفقاً في مجلد <code>font</code> داخل ملف التثبيت).</p>
 <h3>Windows</h3>
 <ol>
@@ -38,7 +38,7 @@
 <li><strong>اتصال بالإنترنت عند فتح لوحة الإضافة.</strong> المستندات التي أُدرجت فيها الآيات تعمل بلا إنترنت لأن النص محفوظ داخلها.</li>
 </ul>
 <hr />
-<h2>🛠️ لصاحب المستودع</h2>
+<h2>لصاحب المستودع</h2>
 <h3>تحديث نص المصحف</h3>
 <p>الإضافة لا تقرأ ملف Word مباشرة، بل تقرأ <strong><code>data/warsh.json</code></strong> المستخرج منه. بعد تعديل ملف الـ docx:
 1. استخرج <code>warsh.json</code> جديداً منه.
@@ -96,4 +96,16 @@
 <li>البحث يحوّل النص المكتوب ونص المصحف إلى هيكل حروف مجرد (بلا تشكيل ولا ألفات ولا همزات) ليتطابقا رغم اختلاف الرسم.</li>
 <li>الإدراج يتم بصيغة OOXML ليضبط اتجاه الفقرة من اليمين لليسار وخط النصوص العربية (Complex Script) بدقة.</li>
 <li>مثبِّت Windows يسجّل الإضافة في <code>HKCU\Software\Microsoft\Office\16.0\WEF\Developer</code> (بلا صلاحيات مدير)، ومثبِّت Mac ينسخها إلى مجلد <code>wef</code> الخاص بـ Word.</li>
-</ul></body></html>
+</ul>
+<hr />
+<h2>الإبلاغ عن الأخطاء والملاحظات</h2>
+<p>صُمِّمت هذه الإضافة وبُرمجت بمساعدة <strong>Claude</strong>، المساعد الذكي من Anthropic، وما زالت قابلة للتحسين.
+إن وجدتم خطأً في نص المصحف أو في الرسم أو التشكيل، أو مشكلة في البحث أو الإدراج أو التثبيت، فنرجو إبلاغنا بها حتى نصلحها، مع ذكر:</p>
+<ul>
+<li>السورة ورقم الآية (إن تعلّق الأمر بالنص)،</li>
+<li>نظام التشغيل (Windows أو Mac) وإصدار Word،</li>
+<li>وصف المشكلة، ويُستحسن إرفاق صورة للشاشة.</li>
+</ul>
+<p><strong>للإبلاغ:</strong> <a href="https://github.com/atifbaha02/warsh-word-addin/issues/new">افتح بلاغاً جديداً على GitHub</a>، أو تواصلوا معنا مباشرة.</p>
+<p>جزاكم الله خيراً على مساهمتكم في تحسين هذا العمل.</p>
+<p><em>This add-in was built with the help of Claude (Anthropic's AI assistant). If you find any error in the Quran text or a bug in the add-in, please <a href="https://github.com/atifbaha02/warsh-word-addin/issues/new">report it on GitHub</a> so it can be fixed.</em></p></body></html>
