@@ -35,16 +35,35 @@ if not %errorlevel%==0 (
 )
 echo  [OK] Add-in installed.
 
-rem optional: install fonts placed in the 'font' folder (per user, no admin needed)
+rem font: install AALMAGHRIBI only if it is not already on this PC
+set "FONTOK="
+reg query "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" 2>nul | findstr /i "AALMAGHRIBI" >nul && set "FONTOK=1"
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" 2>nul | findstr /i "AALMAGHRIBI" >nul && set "FONTOK=1"
+if exist "%WINDIR%\Fonts\*AALMAGHRIBI*" set "FONTOK=1"
+if exist "%LOCALAPPDATA%\Microsoft\Windows\Fonts\*AALMAGHRIBI*" set "FONTOK=1"
+if defined FONTOK goto fontskip
+
 set "FONTDIR=%LOCALAPPDATA%\Microsoft\Windows\Fonts"
 set "HAVEFONT="
-for %%F in ("%~dp0font\*.ttf" "%~dp0font\*.otf") do (
-  if not exist "%FONTDIR%" mkdir "%FONTDIR%"
+if not exist "%FONTDIR%" mkdir "%FONTDIR%"
+for %%F in ("%~dp0font\*.otf") do (
+  copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
+  reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" /v "%%~nF (OpenType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
+  set "HAVEFONT=1"
+)
+for %%F in ("%~dp0font\*.ttf") do (
   copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
   reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" /v "%%~nF (TrueType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
   set "HAVEFONT=1"
 )
-if defined HAVEFONT echo  [OK] Font installed.
+if defined HAVEFONT echo  [OK] Font AALMAGHRIBI installed.
+if not defined HAVEFONT echo  [!] Font not found in the 'font' folder. Please install AALMAGHRIBI manually.
+goto fontdone
+
+:fontskip
+echo  [OK] Font AALMAGHRIBI is already installed - skipped.
+
+:fontdone
 
 echo.
 echo  Close Word completely, open it again,

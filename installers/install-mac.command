@@ -27,10 +27,24 @@ done
 cp "manifest.xml" "$WEF/warsh-word-addin.xml"
 echo "  ✓ Add-in installed."
 
-# optional: install fonts placed in the 'font' folder
-if ls font/*.[tToO][tTtT][fF] >/dev/null 2>&1; then
+# font: install AALMAGHRIBI only if it is not already on this Mac
+FONT_OK=0
+for d in "$HOME/Library/Fonts" "/Library/Fonts" "/System/Library/Fonts"; do
+  ls "$d" 2>/dev/null | grep -qi "aalmaghribi" && FONT_OK=1
+done
+if [ "$FONT_OK" = 0 ] && command -v mdfind >/dev/null 2>&1; then
+  mdfind "kMDItemFonts == 'AALMAGHRIBI'" 2>/dev/null | grep -q . && FONT_OK=1
+fi
+if [ "$FONT_OK" = 1 ]; then
+  echo "  ✓ Font AALMAGHRIBI is already installed (skipped)."
+elif ls font/*.[tToO][tTtT][fF] >/dev/null 2>&1; then
   mkdir -p "$HOME/Library/Fonts"
-  cp font/*.[tToO][tTtT][fF] "$HOME/Library/Fonts/" && echo "  ✓ Font installed."
+  for f in font/*.[tToO][tTtT][fF]; do
+    cp "$f" "$HOME/Library/Fonts/" && chmod 644 "$HOME/Library/Fonts/$(basename "$f")"
+  done
+  echo "  ✓ Font AALMAGHRIBI installed."
+else
+  echo "  [!] Font AALMAGHRIBI not found in the 'font' folder. Please install it manually."
 fi
 
 echo ""

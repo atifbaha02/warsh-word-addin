@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصحف ورش لـ Word</title><style>body{font-family:Segoe UI,Tahoma,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;line-height:1.8;color:#222}a{color:#198754;font-weight:600}h1,h2{color:#0f5132}code,pre{background:#f3f1ea;padding:2px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}pre{padding:10px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}blockquote{border-right:4px solid #b8860b;margin:0;padding:4px 12px;background:#faf6ea}</style></head><body><h1>مصحف ورش لـ Word — Warsh (Mushaf Muhammadi) Word Add-in</h1>
 <p>إضافة لبرنامج Microsoft Word للبحث في القرآن الكريم <strong>برواية ورش عن نافع</strong> (نص المصحف المحمدي المغربي بخط <strong>AALMAGHRIBI</strong>) وإدراج الآيات في المستند بنفس تنسيق المصحف.</p>
 <h2>التحميل والتثبيت (للمستخدمين)</h2>
-<p><strong>قبل كل شيء:</strong> ثبّت خط <strong>AALMAGHRIBI</strong> على جهازك (إن لم يكن مرفقاً في مجلد <code>font</code> داخل ملف التثبيت).</p>
+<p>خط <strong>AALMAGHRIBI</strong> مرفق في ملفات التثبيت ويُثبَّت تلقائياً، وإن كان مثبتاً من قبل فلن يُعاد تثبيته.</p>
 <h3>Windows</h3>
 <ol>
 <li>حمّل <strong><a href="https://atifbaha02.github.io/warsh-word-addin/Warsh-Windows.zip">Warsh-Windows.zip</a></strong> وفُكّ الضغط عنه.</li>
@@ -17,9 +17,9 @@
 <li>أغلق Word تماماً (Cmd+Q) ثم افتحه من جديد. سيظهر زر <strong>مصحف ورش</strong> في تبويب <strong>الصفحة الرئيسية (Home)</strong>.</li>
 </ol>
 <h3>Word على الويب</h3>
-<p>إدراج ← الوظائف الإضافية ← <strong>تحميل الوظيفة الإضافية الخاصة بي (Upload My Add-in)</strong> ← اختر <strong><a href="https://atifbaha02.github.io/warsh-word-addin/manifest.xml">manifest.xml</a></strong> بعد تحميله.</p>
+<p>إدراج ← الوظائف الإضافية ← <strong>تحميل الوظيفة الإضافية الخاصة بي (Upload My Add-in)</strong> ← اختر <strong><a href="https://atifbaha02.github.io/warsh-word-addin/manifest.xml">manifest.xml</a></strong> بعد تحميله. (ثبّت الخط يدوياً من مجلد <code>font</code> داخل أي من ملفي التثبيت.)</p>
 <h3>إزالة الإضافة</h3>
-<p>انقر نقراً مزدوجاً على <code>uninstall-windows.bat</code> أو <code>uninstall-mac.command</code> الموجود في نفس ملف التثبيت، ثم أعد تشغيل Word.</p>
+<p>انقر نقراً مزدوجاً على <code>uninstall-windows.bat</code> أو <code>uninstall-mac.command</code> الموجود في نفس ملف التثبيت، ثم أعد تشغيل Word. (يبقى الخط مثبتاً.)</p>
 <h2>المزايا</h2>
 <ul>
 <li><strong>الإدراج</strong>: اختر السورة ومن الآية وإلى الآية، وشاهد المعاينة ثم أدرج النص.</li>
@@ -33,7 +33,7 @@
 </blockquote>
 <h2>المتطلبات</h2>
 <ul>
-<li>خط <strong>AALMAGHRIBI</strong> على كل جهاز يُكتب فيه أو يُفتح فيه المستند (أو فعّل في Word: ملف ← خيارات ← حفظ ← <strong>تضمين الخطوط في الملف</strong>).</li>
+<li>خط <strong>AALMAGHRIBI</strong> على كل جهاز يُكتب فيه أو يُفتح فيه المستند (يثبّته المثبِّت تلقائياً). لمن لم يثبّت الإضافة، فعّل في Word: ملف ← خيارات ← حفظ ← <strong>تضمين الخطوط في الملف</strong>.</li>
 <li>Word 2016 أو أحدث على Windows أو Mac، أو Word على الويب.</li>
 <li><strong>اتصال بالإنترنت عند فتح لوحة الإضافة.</strong> المستندات التي أُدرجت فيها الآيات تعمل بلا إنترنت لأن النص محفوظ داخلها.</li>
 </ul>
@@ -47,8 +47,8 @@
 <p>حافظ في ملف Word على: عناوين السور بين معقوفين <strong><code>[سُورَةُ ...]</code></strong>، وأرقام الآيات بالشكل <strong><code>(1)</code> <code>(2)</code></strong> بعد كل آية، وأرقام الصفحات في سطر مستقل، ونفس خط AALMAGHRIBI وطريقة الكتابة. تصحيح الحروف والتشكيل داخل الآيات آمن تماماً.</p>
 <h3>تحديث الإضافة نفسها</h3>
 <p>ارفع الملفات الجديدة إلى المستودع (Add file ← Upload files ← اسحب كل الملفات والمجلدات ← Commit changes). الملفات ذات الأسماء نفسها تُستبدل، ويصل التحديث لكل المستخدمين تلقائياً.</p>
-<h3>إرفاق الخط بملفات التثبيت (اختياري)</h3>
-<p>إن كانت رخصة خط AALMAGHRIBI تسمح بنشره: افتح <code>Warsh-Windows.zip</code> و<code>Warsh-Mac.zip</code>، ضع ملف الخط (<code>.ttf</code> أو <code>.otf</code>) داخل مجلد <strong><code>font</code></strong>، وأعد ضغطهما ورفعهما. سيثبّت المثبِّت الخط تلقائياً.</p>
+<h3>تحديث الخط</h3>
+<p>الخط موجود في مجلد <code>font</code> داخل <code>Warsh-Windows.zip</code> و<code>Warsh-Mac.zip</code>. لتحديثه: افتح الملفين، ضع ملف الخط الجديد مكان القديم في مجلد <code>font</code>، ثم أعد ضغطهما ورفعهما. (المثبِّت لا يعيد تثبيت الخط إن وجد خط AALMAGHRIBI مثبتاً من قبل.)</p>
 <h3>التشغيل المحلي (للتطوير)</h3>
 <p>يتطلب Node.js: <code>npm run certs</code> ثم <code>npm run start</code> (على Mac: <code>npm run start:mac</code>) ثم <code>npm run sideload</code>. يستخدم <code>manifest-localhost.xml</code>.</p>
 <h2>الملفات</h2>
@@ -74,7 +74,7 @@
 </tr>
 <tr>
 <td><code>Warsh-Windows.zip</code> / <code>Warsh-Mac.zip</code></td>
-<td>حزم التثبيت بنقرة مزدوجة</td>
+<td>حزم التثبيت بنقرة مزدوجة (مع خط AALMAGHRIBI)</td>
 </tr>
 <tr>
 <td><code>installers/</code></td>
