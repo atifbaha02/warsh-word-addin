@@ -82,8 +82,6 @@
 
 ---
 
-## الإبلاغ عن الأخطاء والملاحظات
-
 صُمِّمت هذه الإضافة وبُرمجت بمساعدة **Claude**، المساعد الذكي من Anthropic، وما زالت قابلة للتحسين.
 إن وجدتم خطأً في نص المصحف أو في الرسم أو التشكيل، أو مشكلة في البحث أو الإدراج أو التثبيت، فنرجو إبلاغنا بها حتى نصلحها، مع ذكر:
 
@@ -95,4 +93,4 @@
 
 جزاكم الله خيراً على مساهمتكم في تحسين هذا العمل.
 
-*This add-in was built with the help of Claude (Anthropic's AI assistant). If you find any error in the Quran text or a bug in the add-in, please [report it on GitHub](https://github.com/atifbaha02/warsh-word-addin/issues/new) so it can be fixed.*
+<p dir="ltr" align="left"><em>This add-in was built with the help of Claude (Anthropic's AI assistant). If you find any error in the Quran text or a bug in the add-in, please <a href="https://github.com/atifbaha02/warsh-word-addin/issues/new">report it on GitHub</a> so it can be fixed.</em></p>
