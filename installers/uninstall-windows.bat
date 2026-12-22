@@ -4,6 +4,6 @@ reg delete "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "WarshWordAddi
 if exist "%APPDATA%\WarshWordAddin" rmdir /s /q "%APPDATA%\WarshWordAddin"
 echo.
 echo  Removed. Restart Word.
-echo  (The AALMAGHRIBI font was left installed.)
+echo  (The AALMAGHRIBI fonts were left installed.)
 echo.
 pause

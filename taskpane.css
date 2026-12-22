@@ -1,3 +1,8 @@
+@font-face { font-family: "WarshWeb"; src: url(fonts/AALMAGHRIBI.woff2) format("woff2"); }
+@font-face { font-family: "WarshWeb Red"; src: url(fonts/AALMAGHRIBI-Tashkil-Red.woff2) format("woff2"); }
+@font-face { font-family: "WarshWeb Green"; src: url(fonts/AALMAGHRIBI-Tashkil-Green.woff2) format("woff2"); }
+@font-face { font-family: "WarshWeb Blue"; src: url(fonts/AALMAGHRIBI-Tashkil-Blue.woff2) format("woff2"); }
+@font-face { font-family: "WarshWeb Orange"; src: url(fonts/AALMAGHRIBI-Tashkil-Orange.woff2) format("woff2"); }
 :root {
   --green: #0f5132;
   --green-2: #198754;
@@ -69,10 +74,4 @@ legend { color: var(--green); font-weight: 700; padding: 0 4px; }
 footer { padding: 6px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: #fff; min-height: 28px; }
 footer.err { color: #b00020; }
 footer.ok { color: var(--green-2); }
-input[type=color]:disabled { opacity: .35; }
-/* coloured tashkil: letters laid exactly over the same text in the sign colour */
-.stack { position: relative; }
-.stack .front { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
-.stack .gap { font-style: normal; color: transparent; }
-/* the madda is part of the alef glyph: hide its top part on the letters layer */
-.stack .madda { font-style: normal; background: linear-gradient(to bottom, transparent var(--cut, 29%), var(--ink) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+select:disabled { opacity: .45; }

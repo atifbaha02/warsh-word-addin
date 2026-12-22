@@ -27,25 +27,36 @@ done
 cp "manifest.xml" "$WEF/warsh-word-addin.xml"
 echo "  ✓ Add-in installed."
 
-# font: install AALMAGHRIBI only if it is not already on this Mac
+# original font: install only if AALMAGHRIBI is not already on this Mac
+mkdir -p "$HOME/Library/Fonts"
 FONT_OK=0
 for d in "$HOME/Library/Fonts" "/Library/Fonts" "/System/Library/Fonts"; do
-  ls "$d" 2>/dev/null | grep -qi "aalmaghribi" && FONT_OK=1
+  ls "$d" 2>/dev/null | grep -i "aalmaghribi" | grep -qvi "tashkil" && FONT_OK=1
 done
 if [ "$FONT_OK" = 0 ] && command -v mdfind >/dev/null 2>&1; then
   mdfind "kMDItemFonts == 'AALMAGHRIBI'" 2>/dev/null | grep -q . && FONT_OK=1
 fi
 if [ "$FONT_OK" = 1 ]; then
   echo "  ✓ Font AALMAGHRIBI is already installed (skipped)."
-elif ls font/*.[tToO][tTtT][fF] >/dev/null 2>&1; then
-  mkdir -p "$HOME/Library/Fonts"
-  for f in font/*.[tToO][tTtT][fF]; do
+elif ls font/*.otf >/dev/null 2>&1; then
+  for f in font/*.otf; do
     cp "$f" "$HOME/Library/Fonts/" && chmod 644 "$HOME/Library/Fonts/$(basename "$f")"
   done
   echo "  ✓ Font AALMAGHRIBI installed."
 else
   echo "  [!] Font AALMAGHRIBI not found in the 'font' folder. Please install it manually."
 fi
+
+# colour fonts (coloured tashkil): add the missing ones, refresh changed ones
+NEW=0; SEEN=0
+for f in font/*Tashkil*.ttf; do
+  [ -f "$f" ] || continue
+  SEEN=1; T="$HOME/Library/Fonts/$(basename "$f")"
+  if ! cmp -s "$f" "$T"; then cp -f "$f" "$T" && chmod 644 "$T" && NEW=1; fi
+done
+if [ "$SEEN" = 0 ]; then echo "  [!] Colour fonts not found in the 'font' folder."
+elif [ "$NEW" = 1 ]; then echo "  ✓ Colour tashkil fonts installed."
+else echo "  ✓ Colour tashkil fonts are already installed (skipped)."; fi
 
 echo ""
 echo "  Quit Word completely (Cmd+Q), open it again,"

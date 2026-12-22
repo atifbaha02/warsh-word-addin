@@ -7,7 +7,7 @@ for f in "$WEF"/*.xml; do
 done
 echo ""
 echo "  Removed. Quit Word (Cmd+Q) and open it again."
-echo "  (The AALMAGHRIBI font was left installed.)"
+echo "  (The AALMAGHRIBI fonts were left installed.)"
 echo ""
 read -n 1 -s -r -p "  Press any key to close..."
 echo ""

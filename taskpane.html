@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ورش - المصحف المحمدي</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <link rel="stylesheet" href="taskpane.css?v=1.1" />
+  <link rel="stylesheet" href="taskpane.css?v=1.2" />
 </head>
 <body>
   <header>
@@ -72,8 +72,15 @@
             <option value="none">بدون تشكيل</option>
           </select>
         </label>
-        <label>لون التشكيل <input id="s-tashkilColor" type="color" /></label>
-        <p class="hint">يشمل الحركات والتنوين والشدة والمد، وعلامات الإمالة والتسهيل والصلة والوقف، والحروف الصغيرة.</p>
+        <label>لون التشكيل
+          <select id="s-tashkilTint">
+            <option value="Red">أحمر</option>
+            <option value="Green">أخضر</option>
+            <option value="Blue">أزرق</option>
+            <option value="Orange">برتقالي</option>
+          </select>
+        </label>
+        <p class="hint">يشمل الحركات والتنوين والشدة والمد، وعلامات الإمالة والتسهيل والصلة والوقف، والحروف الصغيرة. يحتاج التلوين إلى خطوط «AALMAGHRIBI Tashkil» التي يثبّتها ملف التثبيت.</p>
       </fieldset>
       <fieldset>
         <legend>المحتوى</legend>
@@ -123,6 +130,6 @@
   </main>
 
   <footer id="status">جارٍ تحميل المصحف…</footer>
-  <script src="taskpane.js?v=1.1"></script>
+  <script src="taskpane.js?v=1.2"></script>
 </body>
 </html>

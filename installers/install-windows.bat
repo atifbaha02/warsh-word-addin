@@ -35,35 +35,39 @@ if not %errorlevel%==0 (
 )
 echo  [OK] Add-in installed.
 
-rem font: install AALMAGHRIBI only if it is not already on this PC
-set "FONTOK="
-reg query "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" 2>nul | findstr /i "AALMAGHRIBI" >nul && set "FONTOK=1"
-reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" 2>nul | findstr /i "AALMAGHRIBI" >nul && set "FONTOK=1"
-if exist "%WINDIR%\Fonts\*AALMAGHRIBI*" set "FONTOK=1"
-if exist "%LOCALAPPDATA%\Microsoft\Windows\Fonts\*AALMAGHRIBI*" set "FONTOK=1"
-if defined FONTOK goto fontskip
-
 set "FONTDIR=%LOCALAPPDATA%\Microsoft\Windows\Fonts"
-set "HAVEFONT="
+set "FONTKEY=Software\Microsoft\Windows NT\CurrentVersion\Fonts"
 if not exist "%FONTDIR%" mkdir "%FONTDIR%"
+
+rem original font: install only if AALMAGHRIBI is not already on this PC
+set "FONTOK="
+reg query "HKCU\%FONTKEY%" 2>nul | findstr /i "AALMAGHRIBI" | findstr /v /i "Tashkil" >nul && set "FONTOK=1"
+reg query "HKLM\%FONTKEY%" 2>nul | findstr /i "AALMAGHRIBI" | findstr /v /i "Tashkil" >nul && set "FONTOK=1"
+if defined FONTOK goto fontskip
+set "HAVEFONT="
 for %%F in ("%~dp0font\*.otf") do (
   copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
-  reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" /v "%%~nF (OpenType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
-  set "HAVEFONT=1"
-)
-for %%F in ("%~dp0font\*.ttf") do (
-  copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
-  reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts" /v "%%~nF (TrueType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
+  reg add "HKCU\%FONTKEY%" /v "%%~nF (OpenType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
   set "HAVEFONT=1"
 )
 if defined HAVEFONT echo  [OK] Font AALMAGHRIBI installed.
 if not defined HAVEFONT echo  [!] Font not found in the 'font' folder. Please install AALMAGHRIBI manually.
 goto fontdone
-
 :fontskip
 echo  [OK] Font AALMAGHRIBI is already installed - skipped.
-
 :fontdone
+
+rem colour fonts (coloured tashkil): add only the missing ones
+set "NEWCOLOR="
+for %%F in ("%~dp0font\*Tashkil*.ttf") do (
+  if not exist "%FONTDIR%\%%~nxF" (
+    copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
+    set "NEWCOLOR=1"
+  )
+  reg add "HKCU\%FONTKEY%" /v "%%~nF (TrueType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
+)
+if defined NEWCOLOR echo  [OK] Colour tashkil fonts installed.
+if not defined NEWCOLOR echo  [OK] Colour tashkil fonts are already installed - skipped.
 
 echo.
 echo  Close Word completely, open it again,
