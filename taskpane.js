@@ -9,6 +9,8 @@
     font: "AALMAGHRIBI",
     size: 26,
     textColor: "#000000",
+    tashkil: "color",          // color | same | none
+    tashkilColor: "#c00000",
     showNums: true,
     numColor: "#c00000",
     basmala: true,
@@ -36,6 +38,45 @@
   const MARKERS = /[®©¥¤]\s*/g;
   const BASMALA = "بِسْمِ ۱للَّهِ ۱لرَّحْمَـٰنِ ۱لرَّحِيمِ";
 
+  // ---------------------------------------------------------------- tashkil
+  /* Signs that are separate characters in the AALMAGHRIBI encoding.
+   * ZERO: drawn over/under a letter (no width). SPACED: take their own width
+   * (small alef, small waw/ya, silah, tas-hil dots, naql dash). Hamzas are letters. */
+  const ZERO = "\u0609\u060A\u060B\u0610\u0613-\u0617\u064B-\u0653\u0656-\u065C\u0670\u06E2\u06E3\u06EB-\u06ED\uFC62\uFE72";
+  const SPACED = "\u061B\u00D7\u002A\u002C\u002D\u002E\u002F\u003B\u00B0\u00BF\u2014\u2019\u201C\u201D\u201E\uFBE6\uFBE7\uFE7A\uFE7C\uFE7D";
+  const HAMZA_COMBO = "\u0614-\u0617";            // hamza + vowel drawn as one sign
+  const SPLIT = new RegExp("([" + ZERO + SPACED + "]+)");
+  const SPACED_RE = new RegExp("[" + SPACED + "]", "g");
+  const ZERO_RE = new RegExp("[" + ZERO + "]", "g");
+  // tatweel that only carries signs disappears with them (unless a hamza sits on it)
+  const CARRIER = new RegExp("\u0640+[" + ZERO + SPACED + "]+(?![\u0654\u0655" + ZERO + "])\u0640*", "g");
+  // letters whose glyph has a sign drawn into it -> the plain letter
+  const PLAIN = {
+    "\u00A2": "يدى", "\u00A1": "لا", "\u00A3": "ل", "\u060F": "ء", "\u0622": "ا", "\uFE82": "ا",
+    "\u0671": "أ", "\uFB50": "أ", "\uFE7B": "أ", "\uFE79": "ا", "\u0679": "لئ", "\u0681": "ى",
+    "\u0686": "ل", "\u06A6": "ڤ", "\uFB7D": "ڤ", "\uFBB2": "ذى", "\uFBEB": "منا", "\uFE7E": "لى",
+  };
+  const PLAIN_RE = new RegExp("[" + Object.keys(PLAIN).join("") + "]", "g");
+
+  function stripTashkil(t) {
+    return t
+      .replace(new RegExp("ي[" + HAMZA_COMBO + "]", "g"), "ئ")
+      .replace(new RegExp("[" + HAMZA_COMBO + "]", "g"), "\u0654")
+      .replace(/\u0640+(\u0655)\u0640*\uFBE7/g, "\u0640$1")
+      .replace(CARRIER, "")
+      .replace(ZERO_RE, "").replace(SPACED_RE, "")
+      .replace(/["'\u00E8\u06F0-\u06F9]/g, "ا")      // all the hamzat-wasl alefs
+      .replace(PLAIN_RE, (c) => PLAIN[c])
+      .replace(/لئ/g, "لـئ");                       // the font's joined "لئ" has vowels drawn in
+  }
+  // Applies to Quran text runs only (never to verse numbers, brackets or references)
+  const isQuran = (k) => k === "text" || k === "basmala" || k === "title";
+  // the madda of alef-madda can only be coloured once it is separate
+  const loosen = (t) => t.replace(/\u0622/g, "\u0627\u0653");
+
+  // ...and the preview needs it as one letter again, so that both layers have equal widths
+  const tighten = (t) => t.replace(/\u0627\u0653/g, "\u0622");
+
   // ---------------------------------------------------------------- helpers
   const $ = (id) => document.getElementById(id);
   let Q = null;        // { surahs: [{n,h,b,v:[...]}] }
@@ -55,9 +96,12 @@
    * no diacritics, no alifs/hamzas, unified ya/ta-marbuta, no doubled letters. */
   function norm(s) {
     s = String(s)
-      .replace(/ﻟ﮲/g, "لذي")          // ligature used for الذي
+      // composite glyphs of this font
+      .replace(/\uFBB2/g, "ذي").replace(/\u00A2/g, "يدي").replace(/\u00A1/g, "لا").replace(/\u00A3/g, "ل")
+      .replace(/\u0679/g, "لي").replace(/\u0681/g, "ي").replace(/\uFE7E/g, "لي").replace(/\uFBEB/g, "منا")
+      .replace(/[\u06A6\uFB7D]/g, "ل").replace(/[\uFBE6\uFBE7\uFE79-\uFE7D\uFC62\uFE72]/g, "")
       .normalize("NFKC")
-      .replace(/ڤ/g, "ل").replace(/ژ/g, "ك").replace(/چ/g, "لا").replace(/ڦ/g, "ف")
+      .replace(/ڤ/g, "ل").replace(/ژ/g, "ك").replace(/چ/g, "لا")
       .replace(/[ېۍ]/g, "ي")
       .replace(/[ىئ]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
       .replace(/[^ء-غف-ي]/g, "")   // letters only (drops marks, tatweel, symbols, spaces)
@@ -116,24 +160,42 @@
     const ref = refLabel(si, a, b);
     if (ref) body.runs.push({ t: " " + ref, k: "ref" });
     blocks.push(body);
+    if (S.tashkil === "none") blocks.forEach((bl) => bl.runs.forEach((r) => { if (isQuran(r.k)) r.t = stripTashkil(r.t); }));
     return blocks;
   }
 
   // ---------------------------------------------------------------- preview
-  function passageHtml(blocks) {
+  function runColor(k) {
+    return k === "num" ? S.numColor : k === "basmala" ? S.basmalaColor : k === "ref" ? "inherit" : S.textColor;
+  }
+  /* layer: "one"  = everything in its own colour
+   *        "back" = Quran text entirely in the tashkil colour
+   *        "front"= letters only, laid exactly over "back" so that just the signs stay visible.
+   * Two layers are needed because browsers cannot colour a sign apart from its letter. */
+  function layerHtml(blocks, layer) {
     return blocks.map((bl) => {
       const inner = bl.runs.map((r) => {
-        const cls = { num: "num", bracket: "br", ref: "ref", basmala: "bsm-i", title: "" }[r.k] || "";
-        let style = "";
-        if (r.k === "text") style = "color:" + S.textColor;
-        if (r.k === "num") style = "color:" + S.numColor;
-        if (r.k === "basmala") style = "color:" + S.basmalaColor;
-        return '<span class="' + cls + '" style="' + style + '">' + esc(r.t) + "</span>";
+        const cls = { num: "num", bracket: "br", ref: "ref" }[r.k] || "";
+        let color = runColor(r.k), h;
+        if (layer === "one" || !isQuran(r.k)) {
+          h = esc(r.t);
+          if (layer === "back") color = "transparent";
+        } else if (layer === "back") {
+          h = esc(tighten(r.t)); color = S.tashkilColor;
+        } else {
+          h = tighten(r.t).replace(ZERO_RE, "").split(new RegExp("([" + SPACED + "]+)"))
+            .map((p, i) => (i % 2 ? '<i class="gap">' + esc(p) + "</i>"
+              : esc(p).replace(/\u0622/g, '<i class="madda" style="--ink:' + esc(color) + '">\u0622</i>'))).join("");
+        }
+        return '<span class="' + cls + '" style="color:' + esc(color) + '">' + h + "</span>";
       }).join("");
-      if (bl.kind === "title") return '<span class="ttl">' + inner + "</span>";
-      if (bl.kind === "basmala") return '<span class="bsm">' + inner + "</span>";
-      return "<span>" + inner + "</span>";
+      return '<span class="' + ({ title: "ttl", basmala: "bsm" }[bl.kind] || "") + '">' + inner + "</span>";
     }).join("");
+  }
+  function passageHtml(blocks) {
+    if (S.tashkil !== "color") return layerHtml(blocks, "one");
+    return '<div class="stack"><div>' + layerHtml(blocks, "back") + '</div><div class="front" aria-hidden="true">' +
+      layerHtml(blocks, "front") + "</div></div>";
   }
 
   function currentRange() {
@@ -155,12 +217,12 @@
   }
 
   // ---------------------------------------------------------------- OOXML
-  function rPr(k) {
+  function rPr(k, sign) {
     const isRef = k === "ref" || k === "bracket";
     const font = isRef ? S.refFont : S.font;
     let size = isRef ? S.refSize : S.size;
     if (k === "title") size = Math.round(S.size * 1.15);
-    const color = k === "num" ? S.numColor : k === "basmala" ? S.basmalaColor : k === "ref" ? null : S.textColor;
+    const color = sign ? S.tashkilColor : k === "ref" ? null : runColor(k);
     const f = esc(font);
     return "<w:rPr>" +
       '<w:rFonts w:ascii="' + f + '" w:hAnsi="' + f + '" w:cs="' + f + '" w:eastAsia="' + f + '"/>' +
@@ -169,8 +231,11 @@
       '<w:sz w:val="' + Math.round(size * 2) + '"/><w:szCs w:val="' + Math.round(size * 2) + '"/>' +
       "<w:rtl/></w:rPr>";
   }
+  let splitSigns = true; // turned off only when Word refuses the coloured version
   function runXml(r) {
-    return "<w:r>" + rPr(r.k) + '<w:t xml:space="preserve">' + esc(r.t) + "</w:t></w:r>";
+    const one = (t, sign) => "<w:r>" + rPr(r.k, sign) + '<w:t xml:space="preserve">' + esc(t) + "</w:t></w:r>";
+    if (S.tashkil !== "color" || !splitSigns || !isQuran(r.k) || S.tashkilColor.toLowerCase() === String(runColor(r.k)).toLowerCase()) return one(r.t, false);
+    return loosen(r.t).split(SPLIT).map((t, i) => (t ? one(t, i % 2 === 1) : "")).join("");
   }
   function paraXml(bl, withPPr) {
     let pPr = "";
@@ -203,16 +268,29 @@
   async function insertPassage(si, a, b, replace) {
     if (!inOffice) { status("افتح هذه الإضافة من داخل Word لإدراج النص.", "err"); return; }
     const blocks = buildPassage(si, a, b);
-    const xml = ooxml(blocks);
+    const where = replace ? "Replace" : "After";
+    const put = (xml) => Word.run(async (ctx) => {
+      const r = ctx.document.getSelection().insertOoxml(xml, where);
+      r.select("End");
+      await ctx.sync();
+    });
+    const label = Q.surahs[si].n + " " + (a === b ? a : a + "-" + b);
+    status("جارٍ الإدراج…");
     try {
-      await Word.run(async (ctx) => {
-        const sel = ctx.document.getSelection();
-        const r = sel.insertOoxml(xml, replace ? "Replace" : "After");
-        r.select("End");
-        await ctx.sync();
-      });
-      status("تم إدراج " + Q.surahs[si].n + " " + (a === b ? a : a + "-" + b), "ok");
+      splitSigns = true;
+      await put(ooxml(blocks));
+      status("تم إدراج " + label, "ok");
+      return;
+    } catch (e) { /* try again below without separate sign colours */ }
+    try {
+      if (S.tashkil !== "color") throw new Error("ooxml");
+      splitSigns = false;
+      const xml = ooxml(blocks);
+      splitSigns = true;
+      await put(xml);
+      status("تم إدراج " + label + " (دون تلوين التشكيل)", "ok");
     } catch (e) {
+      splitSigns = true;
       // Fallback: plain text with fonts applied
       try {
         await Word.run(async (ctx) => {
@@ -297,10 +375,13 @@
     box.innerHTML = list.slice(0, 100).map((r, i) => {
       const su = Q.surahs[r.si];
       const verses = [];
-      for (let v = r.a; v <= r.b; v++) verses.push(esc(verseText(r.si, v)) + ' <span class="num">(' + v + ")</span>");
+      for (let v = r.a; v <= r.b; v++) {
+        const t = verseText(r.si, v);
+        verses.push({ t: (S.tashkil === "none" ? stripTashkil(t) : t) + " ", k: "text" }, { t: "(" + v + ") ", k: "num" });
+      }
       return '<div class="res" data-i="' + i + '">' +
         '<div class="ref-line"><span>' + esc(su.n) + " " + (r.a === r.b ? r.a : r.a + "-" + r.b) + "</span></div>" +
-        '<div class="ayah" style="font-family:\'' + esc(S.font) + '\', var(--mushaf)">' + verses.join(" ") + "</div>" +
+        '<div class="ayah" style="font-family:\'' + esc(S.font) + '\', var(--mushaf)">' + passageHtml([{ kind: "body", runs: verses }]) + "</div>" +
         '<div class="acts">' +
         '<button class="ghost" data-act="insert">إدراج</button>' +
         (fromSel ? '<button class="ghost" data-act="replace">استبدال التحديد</button>' : "") +
@@ -334,16 +415,23 @@
   }
 
   function fillSettings() {
-    ["font", "size", "refFont", "refSize", "brackets", "ref", "align", "textColor", "numColor", "basmalaColor"]
+    ["font", "size", "refFont", "refSize", "brackets", "ref", "align", "textColor", "numColor", "basmalaColor", "tashkil", "tashkilColor"]
       .forEach((k) => { $("s-" + k).value = S[k]; });
     ["showNums", "basmala", "title", "showMarkers"].forEach((k) => { $("s-" + k).checked = !!S[k]; });
     document.querySelectorAll('input[name="s-mode"]').forEach((r) => { r.checked = r.value === S.mode; });
+    syncTashkil();
+  }
+  function syncTashkil() {
+    $("s-tashkilColor").disabled = S.tashkil !== "color";
+    const list = $("results")._list;
+    if (list) showResults(list, lastFromSelection);   // repaint open search results
   }
   function bindSettings() {
     const num = { size: 1, refSize: 1 };
-    ["font", "size", "refFont", "refSize", "brackets", "ref", "align", "textColor", "numColor", "basmalaColor"].forEach((k) => {
+    ["font", "size", "refFont", "refSize", "brackets", "ref", "align", "textColor", "numColor", "basmalaColor", "tashkil", "tashkilColor"].forEach((k) => {
       $("s-" + k).addEventListener("input", (e) => {
         S[k] = num[k] ? (parseFloat(e.target.value) || DEFAULTS[k]) : e.target.value; save(); refreshPreview();
+        if (k === "tashkil" || k === "tashkilColor") syncTashkil();
       });
     });
     ["showNums", "basmala", "title", "showMarkers"].forEach((k) => {
@@ -396,7 +484,7 @@
   }
 
   // expose for tests
-  window.__warsh = { norm, search, buildPassage, ooxml, get S() { return S; } };
+  window.__warsh = { stripTashkil, passageHtml, get Q() { return Q; }, norm, search, buildPassage, ooxml, get S() { return S; } };
 
   if (window.Office && Office.onReady) {
     Office.onReady((info) => { inOffice = info && info.host === Office.HostType.Word; start(); });
