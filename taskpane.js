@@ -17,9 +17,9 @@
     basmalaColor: "#c00000",
     title: false,
     showMarkers: true,
-    brackets: "none",
+    brackets: "ornate",
     ref: "none",
-    refFont: "Traditional Arabic",
+    refFont: "AALMAGHRIBI",
     refSize: 16,
     mode: "paragraph",
     align: "both",
@@ -76,6 +76,9 @@
   const tintFont = () => "AALMAGHRIBI Tashkil " + S.tashkilTint;
   let plainOnly = false;   // true while inserting on a computer that lacks the colour fonts
   const quranFont = () => (S.tashkil === "color" && !plainOnly ? tintFont() : S.font);
+
+  // AALMAGHRIBI draws : [ ] and digits as mushaf signs, so a reference needs an ordinary Arabic font
+  const sideFont = (k) => (k === "ref" && /^AALMAGHRIBI/i.test(S.refFont.trim()) ? "Traditional Arabic" : S.refFont);
 
   function hasLocalFont(name) {
     const c = document.createElement("canvas").getContext("2d"), t = "بسم الله وليّ";
@@ -187,7 +190,8 @@
     return blocks.map((bl) => '<span class="' + ({ title: "ttl", basmala: "bsm" }[bl.kind] || "") + '">' +
       bl.runs.map((r) => {
         const cls = { num: "num", bracket: "br", ref: "ref" }[r.k] || "";
-        const fam = isQuran(r.k) ? ";font-family:" + previewFamily().replace(/"/g, "'") : "";
+        const fam = isQuran(r.k) ? ";font-family:" + previewFamily().replace(/"/g, "'")
+          : r.k === "ref" || r.k === "bracket" ? ";font-family:" + (sideFont(r.k) === "AALMAGHRIBI" ? "WarshWeb" : "'" + sideFont(r.k).replace(/['";]/g, "") + "'") + ", serif" : "";
         return '<span class="' + cls + '" style="color:' + esc(runColor(r.k)) + esc(fam).replace(/&#39;/g, "'") + '">' + esc(r.t) + "</span>";
       }).join("") + "</span>").join("");
   }
@@ -213,7 +217,7 @@ pv.style.fontFamily = S.font === "AALMAGHRIBI" ? '"WarshWeb", var(--mushaf)' : '
   // ---------------------------------------------------------------- OOXML
   function rPr(k) {
     const isRef = k === "ref" || k === "bracket";
-    const font = isRef ? S.refFont : isQuran(k) ? quranFont() : S.font;
+    const font = isRef ? sideFont(k) : isQuran(k) ? quranFont() : S.font;
     let size = isRef ? S.refSize : S.size;
     if (k === "title") size = Math.round(S.size * 1.15);
     const color = k === "ref" ? null : runColor(k);
