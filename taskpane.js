@@ -9,7 +9,7 @@
     font: "AALMAGHRIBI",
     size: 26,
     textColor: "#000000",
-    tashkil: "color",          // color | same | none
+    tashkil: "same",           // color | same | none
     tashkilTint: "Red",        // Red | Green | Blue | Orange (one colour font each)
     showNums: true,
     numColor: "#c00000",
@@ -28,7 +28,12 @@
   let S = load();
 
   function load() {
-    try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      // settings saved before the tashkil option existed: those users have had coloured signs until now
+      if (saved && !saved.tashkil) saved.tashkil = "color";
+      return Object.assign({}, DEFAULTS, saved);
+    }
     catch (e) { return Object.assign({}, DEFAULTS); }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
