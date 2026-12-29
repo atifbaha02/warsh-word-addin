@@ -1,8 +1,8 @@
-@font-face { font-family: "WarshWeb"; src: url(fonts/AALMAGHRIBI.woff2) format("woff2"); }
-@font-face { font-family: "WarshWeb Red"; src: url(fonts/AALMAGHRIBI-Tashkil-Red.woff2) format("woff2"); }
-@font-face { font-family: "WarshWeb Green"; src: url(fonts/AALMAGHRIBI-Tashkil-Green.woff2) format("woff2"); }
-@font-face { font-family: "WarshWeb Blue"; src: url(fonts/AALMAGHRIBI-Tashkil-Blue.woff2) format("woff2"); }
-@font-face { font-family: "WarshWeb Orange"; src: url(fonts/AALMAGHRIBI-Tashkil-Orange.woff2) format("woff2"); }
+@font-face { font-family: "WarshWeb"; src: url(fonts/AALMAGHRIBI.woff2?v=1.1) format("woff2"); }
+@font-face { font-family: "WarshWeb Red"; src: url(fonts/AALMAGHRIBI-Tashkil-Red.woff2?v=1.1) format("woff2"); }
+@font-face { font-family: "WarshWeb Green"; src: url(fonts/AALMAGHRIBI-Tashkil-Green.woff2?v=1.1) format("woff2"); }
+@font-face { font-family: "WarshWeb Blue"; src: url(fonts/AALMAGHRIBI-Tashkil-Blue.woff2?v=1.1) format("woff2"); }
+@font-face { font-family: "WarshWeb Orange"; src: url(fonts/AALMAGHRIBI-Tashkil-Orange.woff2?v=1.1) format("woff2"); }
 :root {
   --green: #0f5132;
   --green-2: #198754;

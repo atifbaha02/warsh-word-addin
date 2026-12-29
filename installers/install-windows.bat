@@ -57,17 +57,18 @@ goto fontdone
 echo  [OK] Font AALMAGHRIBI is already installed - skipped.
 :fontdone
 
-rem colour fonts (coloured tashkil): add only the missing ones
+rem colour fonts (coloured tashkil): add the missing ones, replace older versions
 set "NEWCOLOR="
+set "COLORFAIL="
 for %%F in ("%~dp0font\*Tashkil*.ttf") do (
-  if not exist "%FONTDIR%\%%~nxF" (
-    copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul
-    set "NEWCOLOR=1"
+  fc /b "%%~fF" "%FONTDIR%\%%~nxF" >nul 2>&1 || (
+    copy /y "%%~fF" "%FONTDIR%\%%~nxF" >nul 2>&1 && set "NEWCOLOR=1" || set "COLORFAIL=1"
   )
   reg add "HKCU\%FONTKEY%" /v "%%~nF (TrueType)" /t REG_SZ /d "%FONTDIR%\%%~nxF" /f >nul
 )
 if defined NEWCOLOR echo  [OK] Colour tashkil fonts installed.
-if not defined NEWCOLOR echo  [OK] Colour tashkil fonts are already installed - skipped.
+if not defined NEWCOLOR if not defined COLORFAIL echo  [OK] Colour tashkil fonts are already installed - skipped.
+if defined COLORFAIL echo  [!] Some colour fonts are in use. Close Word, then run this installer again.
 
 echo.
 echo  Close Word completely, open it again,
